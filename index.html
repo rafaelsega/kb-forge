@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Gerador dinâmico de treinos com Kettlebell 14kg, Halteres 5kg e Yoga/Mobilidade" />
+  <title>KB Forge — Treino Dinâmico</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M11 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="16" cy="19" r="9" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="2.4"/>
+          <text x="16" y="22.5" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" font-family="sans-serif">14</text>
+        </svg>
+        <div>
+          <h1>KB Forge</h1>
+          <span class="subtitle">KB 14kg • Halteres 2×5kg • Yoga & Tapete</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-sound-toggle" class="icon-btn" title="Som e Vibração" aria-label="Alternar som e vibração">
+          <span id="sound-icon">🔔</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- TAB: GERAR -->
+      <section id="view-generate" class="view active">
+        <div class="card hero-card">
+          <h2>Novo Treino</h2>
+          <p class="muted">Sequência não-linear combinando força com kettlebell, halteres, yoga e mobilidade no tapete.</p>
+
+          <div class="form-group">
+            <label class="label">Modo de Execução</label>
+            <div class="segmented" role="radiogroup" aria-label="Modo de Execução">
+              <button type="button" class="seg-btn active" data-mode="explicit">
+                <strong>Explícito</strong>
+                <span>Você escolhe a duração</span>
+              </button>
+              <button type="button" class="seg-btn" data-mode="surprise">
+                <strong>Surpresa 🎲</strong>
+                <span>Duração oculta, 1 por vez</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="duration-group" class="form-group">
+            <label class="label">Duração Estimada</label>
+            <div class="duration-grid">
+              <button type="button" class="dur-btn" data-min="5">5 min</button>
+              <button type="button" class="dur-btn active" data-min="10">10 min</button>
+              <button type="button" class="dur-btn" data-min="15">15 min</button>
+              <button type="button" class="dur-btn" data-min="20">20 min</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Ênfase do Mix</label>
+            <select id="focus-select" class="select-input">
+              <option value="balanced" selected>Equilibrado (KB + Halteres + Yoga/Mobilidade)</option>
+              <option value="kb-heavy">Foco Kettlebell 14kg + Yoga/Mobilidade</option>
+              <option value="flow">Fluxo Metabólico & Core</option>
+              <option value="mobility-plus">Mais Yoga, Mobilidade & Controle</option>
+            </select>
+          </div>
+
+          <button id="btn-start-workout" class="btn btn-primary btn-lg">
+            Iniciar Treino Agora
+          </button>
+        </div>
+
+        <div class="info-strip">
+          <div class="info-pill">🔒 Lista oculta durante o treino</div>
+          <div class="info-pill">⚡ Pontuação de dificuldade</div>
+        </div>
+      </section>
+
+      <!-- TAB: TREINO ATIVO -->
+      <section id="view-active" class="view">
+        <div class="active-header">
+          <div class="stat-box">
+            <span class="stat-label">Tempo Atual</span>
+            <strong id="elapsed-clock" class="mono">00:00</strong>
+          </div>
+          <div class="stat-box" id="progress-box">
+            <span class="stat-label">Progresso</span>
+            <strong id="step-indicator">1 / ?</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Dificuldade</span>
+            <strong id="live-score">—</strong>
+          </div>
+        </div>
+
+        <div id="progress-bar-wrap" class="progress-track">
+          <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <!-- CARD DO EXERCÍCIO ATUAL -->
+        <article id="current-exercise-card" class="card exercise-card">
+          <div class="card-badges">
+            <span id="ex-category-badge" class="badge badge-kb">Kettlebell 14kg</span>
+            <span id="ex-difficulty-badge" class="badge badge-diff">Nível 3</span>
+          </div>
+
+          <div class="svg-stage" id="ex-illustration"></div>
+
+          <h2 id="ex-name" class="ex-title">Kettlebell Swing</h2>
+          <p id="ex-target" class="ex-prescription">20 repetições</p>
+          <p id="ex-cue" class="ex-cue">Quadril para trás, explosão nos glúteos, braços apenas guiam o peso.</p>
+
+          <!-- TIMER EMBUTIDO NO CARD (para exercícios por tempo) -->
+          <div id="card-timer-box" class="card-timer hidden">
+            <div class="timer-display mono" id="card-timer-value">00:40</div>
+            <div class="timer-controls">
+              <button type="button" id="btn-timer-toggle" class="btn btn-secondary btn-sm">Iniciar Timer</button>
+              <button type="button" id="btn-timer-reset" class="btn btn-ghost btn-sm">Zerar</button>
+            </div>
+          </div>
+
+          <!-- INTERVALO SUGERIDO -->
+          <div class="rest-hint" id="ex-rest-hint">
+            <span>💤 Pausa sugerida após concluir:</span>
+            <strong id="ex-rest-text">20s (você controla)</strong>
+          </div>
+
+          <button type="button" id="btn-complete-exercise" class="btn btn-success btn-lg">
+            ✓ Concluir Exercício
+          </button>
+        </article>
+
+        <!-- HISTÓRICO DA SESSÃO ATUAL (APENAS JÁ EXECUTADOS) -->
+        <div class="completed-section">
+          <div class="section-head">
+            <h3>Concluídos nesta sessão (<span id="done-count">0</span>)</h3>
+            <button type="button" id="btn-abort-workout" class="btn btn-ghost btn-xs danger-text">Encerrar</button>
+          </div>
+          <ul id="completed-list" class="completed-list">
+            <li class="empty-inline">Nenhum exercício concluído ainda. Foco no atual!</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB: RESUMO PÓS-TREINO -->
+      <section id="view-summary" class="view">
+        <div class="card summary-card">
+          <div class="summary-top">
+            <span class="badge badge-success">Treino Concluído</span>
+            <h2 id="summary-title">Sessão Finalizada</h2>
+          </div>
+
+          <div class="summary-metrics">
+            <div class="metric">
+              <span class="metric-label">Duração Real</span>
+              <strong id="sum-duration" class="mono">12:34</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Exercícios</span>
+              <strong id="sum-count">9</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Pontuação</span>
+              <strong id="sum-score">78 pts</strong>
+            </div>
+          </div>
+
+          <div id="sum-score-breakdown" class="score-note"></div>
+
+          <div class="save-box">
+            <label for="save-workout-name" class="label">Salvar este treino para repetir no futuro?</label>
+            <div class="save-row">
+              <input type="text" id="save-workout-name" class="text-input" placeholder="Ex: Mix KB & Yoga 15m" />
+              <button type="button" id="btn-save-template" class="btn btn-primary">Salvar</button>
+            </div>
+            <p id="save-feedback" class="feedback-text hidden"></p>
+          </div>
+
+          <h3>Sequência Executada</h3>
+          <ol id="summary-exercise-list" class="summary-list"></ol>
+
+          <button type="button" id="btn-back-home" class="btn btn-secondary btn-lg">Voltar ao Início</button>
+        </div>
+      </section>
+
+      <!-- TAB: TREINOS SALVOS -->
+      <section id="view-saved" class="view">
+        <div class="section-head">
+          <h2>Treinos Salvos</h2>
+          <span class="muted" id="saved-count-label">0 salvos</span>
+        </div>
+        <p class="muted small">Ao iniciar um treino salvo, os exercícios continuam sendo revelados um por vez.</p>
+        <div id="saved-list" class="stack-list"></div>
+      </section>
+
+      <!-- TAB: HISTÓRICO & BACKUP -->
+      <section id="view-history" class="view">
+        <div class="section-head">
+          <h2>Histórico</h2>
+          <span class="muted" id="history-stats-label">0 treinos</span>
+        </div>
+
+        <div class="card backup-card">
+          <div class="backup-info">
+            <strong>Backup Local (JSON)</strong>
+            <span class="muted small">Exporte ou restaure seus treinos salvos e histórico.</span>
+          </div>
+          <div class="backup-actions">
+            <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">Exportar JSON</button>
+            <label class="btn btn-ghost btn-sm file-label">
+              Importar JSON
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div id="history-list" class="stack-list"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button type="button" class="nav-btn active" data-nav="generate">
+        <span class="nav-ico">⚡</span>
+        <span>Treinar</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="saved">
+        <span class="nav-ico">🔖</span>
+        <span>Salvos</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="history">
+        <span class="nav-ico">📊</span>
+        <span>Histórico</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="exercises.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
