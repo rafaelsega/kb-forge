@@ -24,6 +24,7 @@
   let spriteInterval = null;
   let currentFrameIdx = 0;
   let audioCtx = null;
+  let selectedHistoryIds = new Set(); // seleção (checkboxes) da aba Histórico — não persistida
 
   // Helpers DOM
   const $ = (sel) => document.querySelector(sel);
@@ -567,12 +568,216 @@
       .join("");
   }
 
+  // Estatísticas semanais (últimos 7 dias, incluindo hoje) + seleção no histórico
+  // As funções abaixo são puras (não acessam o DOM) para facilitar o teste da lógica.
+  function startOfLocalDay(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
+  function dayKey(date) {
+    const mm = String(date.getMonth() + 1).padStart(2, "0");
+    const dd = String(date.getDate()).padStart(2, "0");
+    return `${date.getFullYear()}-${mm}-${dd}`;
+  }
+
+  function formatHumanDuration(totalSec) {
+    const sec = Math.max(0, Math.round(totalSec || 0));
+    if (sec < 3600) return `${Math.round(sec / 60)} min`;
+    const h = Math.floor(sec / 3600);
+    const m = Math.round((sec % 3600) / 60);
+    return m > 0 ? `${h}h ${m}min` : `${h}h`;
+  }
+
+  function deltaClass(current, previous) {
+    if (current === previous) return "neutral";
+    return current > previous ? "up" : "down";
+  }
+
+  function deltaText(current, previous, formatValue) {
+    const fmt = typeof formatValue === "function" ? formatValue : (v) => String(v);
+    if (previous === 0) {
+      return current === 0 ? "— sem alteração" : `+${fmt(current)} (antes ${fmt(0)})`;
+    }
+    const pct = Math.round(((current - previous) / previous) * 100);
+    if (pct === 0) return "— estável";
+    return `${pct > 0 ? "↑" : "↓"} ${Math.abs(pct)}% vs 7 dias anteriores`;
+  }
+
+  function computeWeeklyStats(items, now = new Date()) {
+    const todayStart = startOfLocalDay(now);
+    const windowStart = new Date(todayStart);
+    windowStart.setDate(todayStart.getDate() - 6);
+    const prevStart = new Date(windowStart);
+    prevStart.setDate(windowStart.getDate() - 7);
+    const endExclusive = new Date(todayStart);
+    endExclusive.setDate(todayStart.getDate() + 1);
+
+    const emptyBucket = () => ({ count: 0, seconds: 0, exercises: 0, scoreSum: 0 });
+    const current = emptyBucket();
+    const previous = emptyBucket();
+
+    const days = [];
+    const dayByKey = new Map();
+    for (let offset = 6; offset >= 0; offset--) {
+      const d = new Date(todayStart);
+      d.setDate(todayStart.getDate() - offset);
+      const entry = { date: d, key: dayKey(d), seconds: 0, count: 0 };
+      days.push(entry);
+      dayByKey.set(entry.key, entry);
+    }
+
+    const trainedDayKeys = new Set();
+    (items || []).forEach((item) => {
+      const d = new Date(item.dateISO);
+      if (Number.isNaN(d.getTime())) return;
+      const t = d.getTime();
+      const dur = Number(item.durationSec) || 0;
+      const exCount = Array.isArray(item.steps) ? item.steps.length : 0;
+      const score = Number(item.score) || 0;
+
+      if (t < endExclusive.getTime()) trainedDayKeys.add(dayKey(d));
+
+      if (t >= windowStart.getTime() && t < endExclusive.getTime()) {
+        current.count += 1;
+        current.seconds += dur;
+        current.exercises += exCount;
+        current.scoreSum += score;
+        const entry = dayByKey.get(dayKey(d));
+        if (entry) {
+          entry.seconds += dur;
+          entry.count += 1;
+        }
+      } else if (t >= prevStart.getTime() && t < windowStart.getTime()) {
+        previous.count += 1;
+        previous.seconds += dur;
+        previous.exercises += exCount;
+        previous.scoreSum += score;
+      }
+    });
+
+    const avgScore = current.count ? Math.round(current.scoreSum / current.count) : 0;
+
+    // Sequência de dias: conta a partir de hoje; se hoje ainda não houve treino,
+    // vale a sequência terminada ontem (o dia de hoje ainda está em andamento).
+    let streak = 0;
+    const cursor = new Date(todayStart);
+    if (!trainedDayKeys.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+    while (trainedDayKeys.has(dayKey(cursor))) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+
+    return { current, previous, avgScore, days, streak, windowStart, windowEnd: todayStart };
+  }
+
+  function renderWeeklyStats() {
+    const box = $("#weekly-stats-content");
+    if (!box) return;
+    const s = computeWeeklyStats(state.history);
+
+    const rangeEl = $("#weekly-stats-range");
+    if (rangeEl) {
+      const fmt = (d) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(/\./g, "");
+      rangeEl.textContent = `${fmt(s.windowStart)} – ${fmt(s.windowEnd)}`;
+    }
+
+    const maxSec = Math.max(0, ...s.days.map((d) => d.seconds));
+    const todayKey = dayKey(new Date());
+    const chart = s.days
+      .map((day) => {
+        const mins = Math.round(day.seconds / 60);
+        const pct = maxSec > 0 ? Math.max(4, Math.round((day.seconds / maxSec) * 100)) : 0;
+        const weekday = day.date.toLocaleDateString("pt-BR", { weekday: "short" }).replace(/\./g, "");
+        const dayNum = String(day.date.getDate()).padStart(2, "0");
+        const isToday = day.key === todayKey;
+        return `<div class="week-col${isToday ? " week-today" : ""}">
+          <span class="week-val">${mins > 0 ? `${mins}m` : ""}</span>
+          <div class="week-bar-wrap"><div class="week-bar${mins > 0 ? "" : " empty"}" style="height:${pct}%"></div></div>
+          <span class="week-day">${weekday}</span>
+          <span class="week-date">${dayNum}</span>
+        </div>`;
+      })
+      .join("");
+
+    const streakText =
+      s.streak > 0
+        ? `🔥 ${s.streak} ${s.streak === 1 ? "dia seguido" : "dias seguidos"} treinando`
+        : "Sem sequência ainda — um treino hoje começa a sua semana!";
+
+    box.innerHTML = `
+      <div class="stats-grid">
+        <div class="week-stat">
+          <span class="week-stat-label">Treinos</span>
+          <strong class="week-stat-value">${s.current.count}</strong>
+          <span class="week-stat-delta ${deltaClass(s.current.count, s.previous.count)}">${deltaText(s.current.count, s.previous.count)}</span>
+        </div>
+        <div class="week-stat">
+          <span class="week-stat-label">Minutos treinados</span>
+          <strong class="week-stat-value">${formatHumanDuration(s.current.seconds)}</strong>
+          <span class="week-stat-delta ${deltaClass(s.current.seconds, s.previous.seconds)}">${deltaText(s.current.seconds, s.previous.seconds, formatHumanDuration)}</span>
+        </div>
+        <div class="week-stat">
+          <span class="week-stat-label">Exercícios</span>
+          <strong class="week-stat-value">${s.current.exercises}</strong>
+          <span class="week-stat-delta neutral">nos últimos 7 dias</span>
+        </div>
+        <div class="week-stat">
+          <span class="week-stat-label">Pontuação média</span>
+          <strong class="week-stat-value">${s.current.count ? `${s.avgScore} pts` : "—"}</strong>
+          <span class="week-stat-delta neutral">por sessão</span>
+        </div>
+      </div>
+      <div class="streak-line${s.streak > 0 ? "" : " streak-empty"}">${streakText}</div>
+      <h4 class="week-chart-title">Minutos por dia</h4>
+      <div class="week-chart">${chart}</div>`;
+  }
+
+  function updateHistorySelectionBar() {
+    const countLabel = $("#hist-selection-count");
+    const delBtn = $("#btn-delete-history-selected");
+    const allBtn = $("#btn-select-all-history");
+    if (!countLabel || !delBtn || !allBtn) return;
+
+    const validIds = new Set(state.history.map((h) => h.id));
+    selectedHistoryIds = new Set([...selectedHistoryIds].filter((id) => validIds.has(id)));
+    const n = selectedHistoryIds.size;
+
+    countLabel.textContent =
+      n === 0 ? "Nenhum treino selecionado" : `${n} ${n === 1 ? "treino selecionado" : "treinos selecionados"}`;
+    delBtn.disabled = n === 0;
+    delBtn.textContent = `Apagar (${n})`;
+
+    const allSelected = state.history.length > 0 && n === state.history.length;
+    allBtn.disabled = state.history.length === 0;
+    allBtn.textContent = allSelected ? "Limpar seleção" : "Selecionar todos";
+  }
+
+  function deleteSelectedHistory() {
+    const n = selectedHistoryIds.size;
+    if (!n) return;
+    const label = n === 1 ? "1 treino selecionado" : `${n} treinos selecionados`;
+    if (
+      !confirm(
+        `Apagar ${label} do histórico?\n\nEssa ação não pode ser desfeita. Se quiser manter uma cópia, exporte o backup JSON antes.`
+      )
+    ) {
+      return;
+    }
+    state.history = state.history.filter((h) => !selectedHistoryIds.has(h.id));
+    selectedHistoryIds.clear();
+    saveStorage();
+    renderHistoryList();
+    showToast(n === 1 ? "Treino apagado do histórico." : `${n} treinos apagados do histórico.`);
+  }
+
   function renderHistoryList() {
     const container = $("#history-list");
     $("#history-stats-label").textContent = `${state.history.length} treinos`;
 
     if (!state.history.length) {
       container.innerHTML = `<div class="card"><p class="muted">Nenhuma execução registrada ainda.</p></div>`;
+      renderWeeklyStats();
+      updateHistorySelectionBar();
       return;
     }
 
@@ -582,17 +787,25 @@
         const dateStr = dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit" });
         const timeStr = dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
         const modeTag = item.mode === "surprise" ? "🎲 Surpresa" : "⏱ Explícito";
-        return `<div class="item-card">
+        const stepCount = Array.isArray(item.steps) ? item.steps.length : 0;
+        const selected = selectedHistoryIds.has(item.id);
+        return `<div class="item-card hist-item${selected ? " selected" : ""}">
           <div class="item-card-top">
-            <strong>${escapeHtml(item.title)}</strong>
+            <div class="hist-item-main">
+              <input type="checkbox" class="hist-check" data-hist-select="${escapeHtml(item.id)}" ${selected ? "checked" : ""} aria-label="Selecionar ${escapeHtml(item.title)} para apagar" />
+              <strong>${escapeHtml(item.title)}</strong>
+            </div>
             <span class="badge badge-kb">${item.score} pts</span>
           </div>
           <div class="item-meta">
-            ${dateStr} às ${timeStr} • ${modeTag} • Duração: <strong>${formatSeconds(item.durationSec)}</strong> (${item.steps.length} ex.)
+            ${dateStr} às ${timeStr} • ${modeTag} • Duração: <strong>${formatSeconds(item.durationSec)}</strong> (${stepCount} ex.)
           </div>
         </div>`;
       })
       .join("");
+
+    renderWeeklyStats();
+    updateHistorySelectionBar();
   }
 
   // Exportar / Importar JSON
@@ -761,6 +974,28 @@
     $("#input-import-json").addEventListener("change", (e) => {
       importJSON(e.target.files[0]);
       e.target.value = "";
+    });
+
+    // Seleção e exclusão de treinos executados no histórico
+    $("#history-list").addEventListener("change", (e) => {
+      const id = e.target.dataset ? e.target.dataset.histSelect : null;
+      if (!id) return;
+      if (e.target.checked) selectedHistoryIds.add(id);
+      else selectedHistoryIds.delete(id);
+      const card = e.target.closest ? e.target.closest(".item-card") : null;
+      if (card) card.classList.toggle("selected", e.target.checked);
+      updateHistorySelectionBar();
+    });
+
+    $("#btn-delete-history-selected").addEventListener("click", deleteSelectedHistory);
+
+    $("#btn-select-all-history").addEventListener("click", () => {
+      if (state.history.length > 0 && selectedHistoryIds.size === state.history.length) {
+        selectedHistoryIds.clear();
+      } else {
+        state.history.forEach((h) => selectedHistoryIds.add(h.id));
+      }
+      renderHistoryList();
     });
 
     // Bottom Navigation

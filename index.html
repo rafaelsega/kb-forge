@@ -210,6 +210,16 @@
           <span class="muted" id="history-stats-label">0 treinos</span>
         </div>
 
+        <div class="card stats-card" id="weekly-stats-card">
+          <div class="section-head stats-head">
+            <h3>📅 Últimos 7 dias</h3>
+            <span class="muted small" id="weekly-stats-range"></span>
+          </div>
+          <div id="weekly-stats-content">
+            <p class="muted small">Carregando estatísticas…</p>
+          </div>
+        </div>
+
         <div class="card backup-card">
           <div class="backup-info">
             <strong>Backup Local (JSON)</strong>
@@ -221,6 +231,14 @@
               Importar JSON
               <input type="file" id="input-import-json" accept="application/json,.json" hidden />
             </label>
+          </div>
+        </div>
+
+        <div class="selection-bar" id="hist-selection-bar">
+          <span id="hist-selection-count" class="muted small">Nenhum treino selecionado</span>
+          <div class="selection-actions">
+            <button type="button" id="btn-select-all-history" class="btn btn-ghost btn-sm">Selecionar todos</button>
+            <button type="button" id="btn-delete-history-selected" class="btn btn-danger btn-sm" disabled>Apagar (0)</button>
           </div>
         </div>
 

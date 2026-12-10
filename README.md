@@ -24,6 +24,8 @@ Gerador dinâmico de treinos em português (pt-BR) que combina **kettlebell de 1
 - **Som e vibração** gerados pela Web Audio API e pela Vibration API, com botão de liga/desliga persistente (🔔/🔕). Nada de arquivos de áudio.
 - **Treinos salvos** — ao final de uma sessão, você pode dar um nome e salvar aquela sequência para repetir depois (também revelada um exercício por vez).
 - **Histórico de sessões** — data, modo, duração real, quantidade de exercícios e pontuação de cada treino concluído.
+- **Estatísticas dos últimos 7 dias** — no topo do Histórico: número de treinos, minutos treinados, total de exercícios e pontuação média, comparativo com os 7 dias anteriores, gráfico de minutos por dia da semana e sequência de dias seguidos treinando.
+- **Apagar treinos executados** — no Histórico, caixas de seleção em cada treino, botão *Selecionar todos* e *Apagar (n)* com confirmação para remover vários registros de uma vez (a seleção não é persistida).
 - **Backup em JSON** — exporte treinos salvos + histórico para um arquivo `kb-forge-backup-AAAA-MM-DD.json` e importe de volta (a importação ignora registros com ID já existente, sem duplicar).
 - **Instalável e offline** — `manifest.json` + *service worker* com cache *cache-first* de todos os arquivos do app.
 
@@ -68,7 +70,7 @@ Com o app servido em HTTPS (ou localhost), abra-o no Chrome/Edge/Samsung Interne
 2. **Durante o treino** — apenas o exercício atual é visível, com ilustração animada, prescrição e dica. Conclua as repetições ou use o timer do card nos exercícios por tempo e toque em **✓ Concluir Exercício**. A lista lateral mostra somente os já concluídos. Use **Encerrar** para finalizar antes (registra o que já foi feito) ou cancelar.
 3. **Resumo** — duração real, número de exercícios, pontuação com detalhamento do mix/densidade e a sequência executada. Opcionalmente, nomeie e salve o treino.
 4. **Salvos (aba 🔖)** — execute novamente um treino salvo (um exercício por vez) ou exclua-o.
-5. **Histórico (aba 📊)** — veja as sessões registradas e use **Exportar JSON** / **Importar JSON** para backup.
+5. **Histórico (aba 📊)** — veja as estatísticas dos últimos 7 dias (treinos, minutos, exercícios, pontuação média, comparativo com os 7 dias anteriores, minutos por dia e sequência de dias), as sessões registradas e use **Exportar JSON** / **Importar JSON** para backup. Para apagar treinos executados, marque as caixas de seleção nos cards (ou use **Selecionar todos**) e toque em **Apagar (n)** — a exclusão pede confirmação e não pode ser desfeita.
 
 > Com um treino em andamento, a navegação inferior fica bloqueada até você concluir ou encerrar a sessão.
 
@@ -80,7 +82,7 @@ kb-forge/
 ├── app.js          # Lógica do app: estado, geração do treino, timers, pontuação, persistência, backup
 ├── exercises.js    # Banco de exercícios e animações SVG (21 exercícios × 2 quadros)
 ├── styles.css      # Estilos: tema escuro mobile-first (máx. 540px), cards, navegação inferior, badges
-├── sw.js           # Service worker: cache offline (cache-first, versão kb-forge-v2)
+├── sw.js           # Service worker: cache offline (cache-first, versão kb-forge-v3)
 ├── manifest.json   # Manifesto do PWA (nome, tema #0f172a, ícone, modo standalone)
 └── icon.svg        # Ícone do app (kettlebell com "14")
 ```
@@ -122,7 +124,7 @@ Limpar os dados do navegador apaga salvos e histórico; use o backup JSON se qui
 ## Personalização e manutenção
 
 - **Adicionar um exercício**: crie a animação de 2 quadros em `SVG_ANIMATIONS` em `exercises.js` e cadastre o item em `EXERCISE_POOL` com `id`, `name`, `category` (`kb` | `db` | `mob`), `categoryLabel`, `type` (`reps` com `repsOptions` ou `time` com `durationOptions`), `estSeconds`, `restSec`, `difficulty` (1–4), `frames` e `cue`. Opcionalmente, `perSide: true` para prescrições "cada lado".
-- **Atualizar arquivos cacheados**: ao alterar HTML/CSS/JS, incremente a versão em `CACHE_NAME` no `sw.js` (ex.: `kb-forge-v3`) para o *service worker* substituir o cache antigo nos aparelhos instalados.
+- **Atualizar arquivos cacheados**: ao alterar HTML/CSS/JS, incremente a versão em `CACHE_NAME` no `sw.js` (ex.: `kb-forge-v4`) para o *service worker* substituir o cache antigo nos aparelhos instalados.
 - **Cores/tema**: variáveis no `:root` de `styles.css` (`--primary`, `--accent-kb`, `--accent-db`, `--accent-mob` etc.) e `theme_color`/`background_color` em `manifest.json`.
 
 ## Limitações conhecidas
