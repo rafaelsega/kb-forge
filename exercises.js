@@ -406,6 +406,111 @@ const SVG_ANIMATIONS = {
       <path d="M100 73 L100 107 M146 73 L146 107" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round"/>
     </svg>`
   ]
+,// 22. KETTLEBELL TURKISH GET-UP (2 quadros: apoio de cotovelo/mão -> posição de ponte/sustentação com KB alto)
+  kb_tgu_step: [
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="28" y="109" width="184" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="88" cy="84" r="8" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M96 88 L138 103 L178 103" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M106 91 L106 108 M142 103 L126 84 L126 52" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="126" cy="43" r="8" fill="#fb923c"/>
+    </svg>`,
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="28" y="109" width="184" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="114" cy="54" r="8.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M114 63 L114 94 L94 107 M114 94 L138 86 L138 107" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M114 69 L114 30" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="114" cy="21" r="8" fill="#fb923c"/>
+    </svg>`
+  ],
+
+  // 23. KETTLEBELL FIGURE 8 (2 quadros: passagem entre as pernas à esquerda -> passagem à direita)
+  kb_figure_eight: [
+    `<svg viewBox="0 0 240 130" fill="none">
+      <line x1="20" y1="115" x2="220" y2="115" stroke="#263554" stroke-width="2"/>
+      <circle cx="120" cy="46" r="9.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M114 54 L94 74 L92 113 M126 54 L146 74 L148 113" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 64 L106 92" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="106" cy="100" r="8" fill="#fb923c"/>
+    </svg>`,
+    `<svg viewBox="0 0 240 130" fill="none">
+      <line x1="20" y1="115" x2="220" y2="115" stroke="#263554" stroke-width="2"/>
+      <circle cx="120" cy="46" r="9.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M114 54 L94 74 L92 113 M126 54 L146 74 L148 113" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M136 64 L134 92" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="134" cy="100" r="8" fill="#fb923c"/>
+    </svg>`
+  ],
+
+  // 24. HALTERES: RDL / STIFF + REMADA (2 quadros: dobrar quadril com halteres -> puxar remada no fundo)
+  db_rdl_row: [
+    `<svg viewBox="0 0 240 130" fill="none">
+      <line x1="20" y1="115" x2="220" y2="115" stroke="#263554" stroke-width="2"/>
+      <circle cx="142" cy="52" r="9.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M133 58 L100 74 L92 113 M100 74 L112 113" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M124 62 L124 94" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="115" y="93" width="18" height="6" rx="2" fill="#38bdf8"/>
+    </svg>`,
+    `<svg viewBox="0 0 240 130" fill="none">
+      <line x1="20" y1="115" x2="220" y2="115" stroke="#263554" stroke-width="2"/>
+      <circle cx="142" cy="52" r="9.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M133 58 L100 74 L92 113 M100 74 L112 113" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M124 62 L112 54 L112 72" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="103" y="71" width="18" height="6" rx="2" fill="#38bdf8"/>
+    </svg>`
+  ],
+
+  // 25. HALTERES: PRANCHA LATERAL / SIDE PLANK COM ELEVAÇÃO (2 quadros: prancha lateral -> elevação de quadril/braço)
+  db_side_plank: [
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="32" y="109" width="176" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="72" cy="74" r="8.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M81 78 L136 90 L186 105" stroke="#f1f5f9" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M96 81 L94 108 M116 86 L96 64" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="88" y="58" width="16" height="6" rx="2" fill="#38bdf8"/>
+    </svg>`,
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="32" y="109" width="176" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="72" cy="62" r="8.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M81 66 L136 74 L186 105" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M96 68 L94 108 M116 71 L116 36" stroke="#f1f5f9" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="108" y="30" width="16" height="6" rx="2" fill="#38bdf8"/>
+    </svg>`
+  ],
+
+  // 26. YOGA: GUERREIRO II / VIRABHADRASANA II (2 quadros: base aberta -> abertura dos braços e olhar)
+  yoga_warrior_two: [
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="28" y="109" width="184" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="116" cy="40" r="8.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M116 49 L116 80 L86 92 L84 108 M116 80 L158 108" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M116 56 L104 78 M116 56 L128 78" stroke="#f1f5f9" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>`,
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="28" y="109" width="184" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="116" cy="40" r="8.5" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M116 49 L116 80 L84 94 L84 108 M116 80 L160 108" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M68 56 L166 56" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+    </svg>`
+  ],
+
+  // 27. YOGA: POSTURA DA CRIANÇA / BALASANA -> ALONGAMENTO LATERAL (2 quadros: criança central -> inclinação lateral)
+  yoga_child_pose: [
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="28" y="109" width="184" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="88" cy="92" r="8" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M96 90 Q124 82 146 106 L168 106" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M80 94 L56 107" stroke="#a78bfa" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`,
+    `<svg viewBox="0 0 240 130" fill="none">
+      <rect x="28" y="109" width="184" height="6" rx="3" fill="#a78bfa" opacity="0.45"/>
+      <circle cx="86" cy="88" r="8" stroke="#f1f5f9" stroke-width="2.5"/>
+      <path d="M94 86 Q124 78 146 106 L168 106" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+      <path d="M78 88 L50 98" stroke="#a78bfa" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M108 78 Q122 68 136 78" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+    </svg>`
+  ]
+
 };
 
 const EXERCISE_POOL = [
@@ -690,4 +795,85 @@ const EXERCISE_POOL = [
     frames: SVG_ANIMATIONS.mob_plank_tap,
     cue: "Corpo alinhado da cabeça aos calcanhares; toque o ombro oposto sem girar o quadril."
   }
+  ,
+  {
+    id: "kb-figure-eight",
+    name: "Kettlebell Figure 8 (Oito entre Pernas)",
+    category: "kb",
+    categoryLabel: "Kettlebell 14kg",
+    type: "reps",
+    repsOptions: [12, 16, 20],
+    estSeconds: 50,
+    restSec: 15,
+    difficulty: 3,
+    frames: SVG_ANIMATIONS.kb_figure_eight,
+    cue: "Base ampla e agachada; passe o KB por dentro e por fora das pernas alternando as mãos."
+  },
+  {
+    id: "kb-tgu-half",
+    name: "Turkish Get-Up Parcial (Ponte & Apoio)",
+    category: "kb",
+    categoryLabel: "Kettlebell 14kg",
+    type: "reps",
+    repsOptions: [4, 6],
+    perSide: true,
+    estSeconds: 65,
+    restSec: 20,
+    difficulty: 4,
+    frames: SVG_ANIMATIONS.kb_tgu_step,
+    cue: "Mantenha o olhar no kettlebell no alto, suba ao apoio de mão e eleve o quadril com controle."
+  },
+  {
+    id: "db-rdl-row",
+    name: "RDL + Remada com Halteres",
+    category: "db",
+    categoryLabel: "Halteres 2×5kg",
+    type: "reps",
+    repsOptions: [10, 12],
+    estSeconds: 55,
+    restSec: 20,
+    difficulty: 3,
+    frames: SVG_ANIMATIONS.db_rdl_row,
+    cue: "Incline o tronco em stiff, faça 1 remada puxando os cotovelos atrás e retorne em pé."
+  },
+  {
+    id: "db-side-plank-reach",
+    name: "Prancha Lateral com Haltere",
+    category: "db",
+    categoryLabel: "Halteres 2×5kg",
+    type: "time",
+    durationOptions: [30, 40],
+    estSeconds: 45,
+    restSec: 15,
+    difficulty: 3,
+    frames: SVG_ANIMATIONS.db_side_plank,
+    cue: "Alinhe ombro, quadril e pés; troque de lado na metade do tempo mantendo o tronco firme."
+  },
+  {
+    id: "yoga-warrior-two",
+    name: "Yoga: Guerreiro II (Virabhadrasana II)",
+    category: "mob",
+    categoryLabel: "Yoga • Tapete",
+    type: "time",
+    durationOptions: [40, 50],
+    estSeconds: 50,
+    restSec: 10,
+    difficulty: 2,
+    frames: SVG_ANIMATIONS.yoga_warrior_two,
+    cue: "Joelho da frente apontando para fora, ombros relaxados e braços na linha dos ombros (troque na metade)."
+  },
+  {
+    id: "yoga-child-side-stretch",
+    name: "Yoga: Postura da Criança + Alongamento Lateral",
+    category: "mob",
+    categoryLabel: "Yoga • Tapete",
+    type: "time",
+    durationOptions: [40, 50],
+    estSeconds: 45,
+    restSec: 10,
+    difficulty: 1,
+    frames: SVG_ANIMATIONS.yoga_child_pose,
+    cue: "Quadril nos calcanhares, respire profundo e caminhe com as mãos para as laterais abrindo as costelas."
+  }
+
 ];

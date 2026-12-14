@@ -1,4 +1,4 @@
-# KB Forge — Treino Dinâmico
+# KB Forge — Treino Dinâmico 
 
 Gerador dinâmico de treinos em português (pt-BR) que combina **kettlebell de 14kg**, **halteres de 2×5kg** e **yoga/mobilidade no tapete** em sequências não-lineares, reveladas um exercício por vez durante a execução.
 
@@ -35,9 +35,9 @@ Os exercícios foram calibrados para este conjunto específico:
 
 | Equipamento | Uso |
 |---|---|
-| Kettlebell 14 kg | 7 exercícios de força (swing, goblet squat, clean & press, remada, stiff/RDL, halo, marcha suitcase) |
-| Halteres 2×5 kg | 6 exercícios (thruster, prancha com remada, afundo reverso, floor press, elevação lateral, isometria em agachamento) |
-| Tapete de yoga | 8 exercícios de yoga, mobilidade e core (cachorro olhando para baixo, cobra, pombo, gato-vaca, 90/90, bird-dog etc.) |
+| Kettlebell 14 kg | 9 exercícios de força (swing, goblet squat, clean & press, remada, stiff/RDL, halo, marcha suitcase, figure 8, turkish get-up parcial) |
+| Halteres 2×5 kg | 8 exercícios (thruster, prancha com remada, afundo reverso, floor press, elevação lateral, isometria em agachamento, RDL + remada, prancha lateral) |
+| Tapete de yoga | 10 exercícios de yoga, mobilidade e core (cachorro olhando para baixo, cobra, pombo, gato-vaca, guerreiro II, criança lateral, 90/90, bird-dog etc.) |
 
 ## Como executar
 
@@ -80,9 +80,9 @@ Com o app servido em HTTPS (ou localhost), abra-o no Chrome/Edge/Samsung Interne
 kb-forge/
 ├── index.html      # Estrutura da página: as 5 telas (gerar, treino ativo, resumo, salvos, histórico)
 ├── app.js          # Lógica do app: estado, geração do treino, timers, pontuação, persistência, backup
-├── exercises.js    # Banco de exercícios e animações SVG (21 exercícios × 2 quadros)
+├── exercises.js    # Banco de exercícios e animações SVG (27 exercícios × 2 quadros)
 ├── styles.css      # Estilos: tema escuro mobile-first (máx. 540px), cards, navegação inferior, badges
-├── sw.js           # Service worker: cache offline (cache-first, versão kb-forge-v3)
+├── sw.js           # Service worker: cache offline (cache-first, versão kb-forge-v4)
 ├── manifest.json   # Manifesto do PWA (nome, tema #0f172a, ícone, modo standalone)
 └── icon.svg        # Ícone do app (kettlebell com "14")
 ```
@@ -91,7 +91,7 @@ kb-forge/
 |---|---|
 | `index.html` | Marcações das telas, formulário de geração, card do exercício, lista de concluídos, resumo, listas de salvos/histórico e navegação inferior. Carrega apenas `exercises.js` e `app.js`, nessa ordem. |
 | `app.js` | IIFE em JavaScript puro com o estado global, o algoritmo de geração ponderada, o cálculo de dificuldade, os timers (relógio da sessão, timer do card e animação), som/vibração, navegação entre telas e leitura/escrita no `localStorage`. |
-| `exercises.js` | `SVG_ANIMATIONS` (21 animações de 2 quadros) e `EXERCISE_POOL` (21 exercícios: 7 KB, 6 halteres, 8 yoga/mobilidade/core), cada um com repetições/durações sorteáveis, tempo estimado, pausa, intensidade (1–4) e dica de execução. |
+| `exercises.js` | `SVG_ANIMATIONS` (27 animações de 2 quadros) e `EXERCISE_POOL` (27 exercícios: 9 KB, 8 halteres, 10 yoga/mobilidade/core), cada um com repetições/durações sorteáveis, tempo estimado, pausa, intensidade (1–4) e dica de execução. |
 | `styles.css` | Variáveis CSS do tema escuro (`--bg: #0b1120`, laranja `#f97316`), layout mobile-first com largura máxima de 540px pensado para usar durante o treino, um exercício por tela. |
 | `sw.js` | Pré-cacheia HTML, CSS, JS, manifesto e ícone na instalação e responde *cache-first* nas requisições GET, com fallback para `index.html` quando a rede falha. |
 
